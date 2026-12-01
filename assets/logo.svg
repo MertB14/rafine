@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Rafine">
+  <rect width="64" height="64" rx="16" fill="#2E4F8A"/>
+  <g fill="#F7F4EC">
+    <rect x="13" y="20" width="8" height="30" rx="2"/>
+    <rect x="24" y="14" width="8" height="36" rx="2" opacity=".82"/>
+    <rect x="37" y="22" width="8" height="28" rx="2" opacity=".64" transform="rotate(18 37 50)"/>
+    <rect x="10" y="50" width="44" height="3.5" rx="1.75"/>
+  </g>
+  <path fill="#E9A23B" d="M47 7c.7 4 2.6 5.9 6.6 6.6-4 .7-5.9 2.6-6.6 6.6-.7-4-2.6-5.9-6.6-6.6 4-.7 5.9-2.6 6.6-6.6z"/>
+</svg>

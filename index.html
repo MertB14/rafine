@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://covers.openlibrary.org https://archive.org https://*.archive.org; connect-src 'self' https://openlibrary.org https://covers.openlibrary.org; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Rafine · Kitabını bul, sıradakini keşfet</title>
+  <meta name="description" content="Rafine: kişisel okuma rafın. Gerçek kitapları ara, okuduklarını ve okuyacaklarını tut, rafına göre öneri al. Hesap yok, veriler tarayıcında kalır.">
+  <meta name="theme-color" content="#F5F1E8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#171512" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <script src="js/theme-boot.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="atla" href="#icerik">İçeriğe atla</a>
+  <div id="cevrimdisi" class="cevrimdisi" role="status" hidden>Çevrimdışısın. Rafın ve önbellekteki kitaplar kullanılabilir.</div>
+
+  <header class="ust">
+    <div class="ust-ic">
+      <a class="logo" href="#/" aria-label="Rafine ana sayfa">
+        <svg class="logo-isaret" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="16" fill="#2E4F8A"/>
+          <g fill="#F7F4EC">
+            <rect x="13" y="20" width="8" height="30" rx="2"/>
+            <rect x="24" y="14" width="8" height="36" rx="2" opacity=".82"/>
+            <rect x="37" y="22" width="8" height="28" rx="2" opacity=".64" transform="rotate(18 37 50)"/>
+            <rect x="10" y="50" width="44" height="3.5" rx="1.75"/>
+          </g>
+          <path fill="#E9A23B" d="M47 7c.7 4 2.6 5.9 6.6 6.6-4 .7-5.9 2.6-6.6 6.6-.7-4-2.6-5.9-6.6-6.6 4-.7 5.9-2.6 6.6-6.6z"/>
+        </svg>
+        <span class="logo-yazi">
+          <span class="logo-ad">Rafine</span>
+          <span class="logo-slogan">Kitabını bul, sıradakini keşfet.</span>
+        </span>
+      </a>
+
+      <div class="arama" role="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-3.5-3.5"/></svg>
+        <input id="arama" type="search" autocomplete="off" enterkeyhint="search" maxlength="200"
+               placeholder="Kitap, yazar veya ISBN ara…" aria-label="Kitap, yazar veya ISBN ara">
+        <kbd aria-hidden="true">/</kbd>
+      </div>
+
+      <div class="ust-dugmeler">
+        <button id="tema" class="ikon-dugme" type="button" aria-label="Koyu temaya geç" title="Tema"></button>
+        <button id="ayar-ac" class="ikon-dugme" type="button" aria-label="Ayarlar ve yedekleme" title="Ayarlar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M16 4v6M8 14v6"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="sekmeler" aria-label="Bölümler">
+      <a class="sekme" href="#/ara" data-sekme="ara">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-3.5-3.5"/></svg>
+        <span>Ara</span>
+      </a>
+      <a class="sekme" href="#/raf" data-sekme="raf">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h10"/></svg>
+        <span>Rafım</span><span id="raf-sayi" class="sayac" hidden>0</span>
+      </a>
+      <a class="sekme" href="#/oneriler" data-sekme="oneriler">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8zM18 15l.8 2.2L21 18l-2.2.8L18 21l-.8-2.2L15 18l2.2-.8z"/></svg>
+        <span>Öneriler</span>
+      </a>
+      <a class="sekme" href="#/kesif" data-sekme="kesif">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM15.5 8.5l-2 5-5 2 2-5z"/></svg>
+        <span>Keşif</span>
+      </a>
+    </nav>
+  </header>
+
+  <main id="icerik" class="icerik" tabindex="-1"></main>
+
+  <footer class="alt">
+    <p>Kitap verileri ve kapaklar: <a href="https://openlibrary.org" target="_blank" rel="noopener noreferrer">Open Library</a></p>
+    <p>
+      <a href="https://github.com/MertB14/rafine/blob/main/PRIVACY.md" target="_blank" rel="noopener noreferrer">Gizlilik</a>
+      <span aria-hidden="true">·</span>
+      <a href="https://github.com/MertB14/rafine" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <span aria-hidden="true">·</span>
+      <span>Hesap yok, izleme yok. Rafın bu tarayıcıda kalır.</span>
+    </p>
+  </footer>
+
+  <!-- Kitap ayrıntısı: masaüstünde ortada pencere, telefonda alttan sayfa -->
+  <dialog id="pencere" class="pencere" aria-labelledby="pencere-baslik" aria-label="Kitap ayrıntısı">
+    <div id="pencere-ic" class="pencere-ic"></div>
+  </dialog>
+
+  <!-- Ayarlar ve yedekleme -->
+  <dialog id="ayarlar" class="pencere ayarlar" aria-labelledby="ayarlar-baslik">
+    <div class="pencere-ic">
+      <div class="pencere-ust">
+        <h2 id="ayarlar-baslik" class="baslik-md">Ayarlar</h2>
+        <button class="ikon-dugme" type="button" data-kapat aria-label="Kapat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+
+      <section class="ayar-bolum">
+        <h3 class="baslik-sm">Tema</h3>
+        <div class="segment" role="radiogroup" aria-label="Tema">
+          <label><input type="radio" name="tema-sec" value="acik"><span>Açık</span></label>
+          <label><input type="radio" name="tema-sec" value="koyu"><span>Koyu</span></label>
+          <label><input type="radio" name="tema-sec" value="sistem"><span>Sistem</span></label>
+        </div>
+      </section>
+
+      <section class="ayar-bolum">
+        <h3 class="baslik-sm">Okuma hedefi</h3>
+        <label class="alan" for="hedef-girdi"><span id="hedef-etiket">Yıllık hedef (kitap)</span></label>
+        <input id="hedef-girdi" class="girdi sayi-girdi" type="number" min="0" max="1000" inputmode="numeric" placeholder="Örn. 12">
+        <p class="ipucu">Boş bırakırsan hedef kaldırılır.</p>
+      </section>
+
+      <section class="ayar-bolum">
+        <h3 class="baslik-sm">Yedekleme</h3>
+        <p class="ipucu">Rafın yalnızca bu tarayıcıda durur. Düzenli olarak indirmeni öneririz.</p>
+        <div class="dugme-satir">
+          <button id="yedek-indir" class="dugme" type="button"></button>
+          <button id="yedek-yukle" class="dugme ikincil" type="button"></button>
+          <input id="yedek-dosya" type="file" accept="application/json,.json" hidden>
+        </div>
+        <div class="segment kucuk" role="radiogroup" aria-label="Yedek yükleme biçimi">
+          <label><input type="radio" name="yedek-mod" value="birlestir" checked><span>Birleştir</span></label>
+          <label><input type="radio" name="yedek-mod" value="degistir"><span>Değiştir</span></label>
+        </div>
+        <p class="ipucu">Birleştir: mevcut rafına eklenir. Değiştir: rafın yedektekiyle tamamen değişir.</p>
+        <p id="yedek-sonuc" class="ipucu sonuc" role="status"></p>
+      </section>
+
+      <section class="ayar-bolum tehlike-bolum">
+        <h3 class="baslik-sm">Tüm verileri sil</h3>
+        <p class="ipucu">Raf, notlar, puanlar, hedef ve tercihler bu tarayıcıdan silinir. Geri alınamaz.</p>
+        <button id="hepsini-sil" class="dugme tehlike" type="button">Tüm verileri sil</button>
+      </section>
+
+      <section class="ayar-bolum hakkinda">
+        <h3 class="baslik-sm">Hakkında</h3>
+        <p class="ipucu">Rafine, sunucusuz bir okuma rafıdır. Kitap verileri ve kapaklar <a href="https://openlibrary.org" target="_blank" rel="noopener noreferrer">Open Library</a>'den gelir. Aramalar yalnızca Open Library'ye gönderilir.</p>
+        <p class="ipucu"><a href="https://github.com/MertB14/rafine/blob/main/PRIVACY.md" target="_blank" rel="noopener noreferrer">Gizlilik</a> · <a href="https://github.com/MertB14/rafine" target="_blank" rel="noopener noreferrer">GitHub deposu</a></p>
+      </section>
+    </div>
+  </dialog>
+
+  <!-- Onay -->
+  <dialog id="onay" class="pencere onay" aria-labelledby="onay-baslik" aria-describedby="onay-metin">
+    <form method="dialog" class="pencere-ic">
+      <h2 id="onay-baslik" class="baslik-md"></h2>
+      <p id="onay-metin" class="onay-metin"></p>
+      <div class="dugme-satir son">
+        <button id="onay-vazgec" class="dugme ikincil" type="submit" value="vazgec">Vazgeç</button>
+        <button id="onay-tamam" class="dugme" type="submit" value="tamam">Onayla</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="bildirimler" class="bildirimler" popover="manual" role="region" aria-label="Bildirimler" aria-live="polite"></div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

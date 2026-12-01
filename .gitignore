@@ -1,0 +1,24 @@
+# İşletim sistemi dosyaları
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+desktop.ini
+
+# Editör dizinleri
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Claude Code
+.claude/
+
+# Ortam ve gizli değişkenler
+.env
+.env.*
+
+# Günlükler ve bağımlılıklar
+*.log
+node_modules/

@@ -1,0 +1,29 @@
+# Güvenlik incelemesi: Depo sahibinin, GitHub deposunun Settings → Secrets and variables → Actions
+# bölümüne ANTHROPIC_API_KEY adında bir gizli anahtar (secret) eklemesi gerekir; aksi halde bu iş çalışmaz.
+
+name: Security Review
+
+permissions:
+  pull-requests: write  # PR yorumları için gerekli
+  contents: read
+
+on:
+  pull_request:
+
+jobs:
+  security:
+    # Araç istem enjeksiyonuna karşı sertleştirilmemiştir (kendi belgesi); yalnızca
+    # bu depodaki dallardan açılan, güvenilen PR'larda çalışır, fork PR'larında çalışmaz.
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 2
+
+      # Tedarik zinciri güvenliği için belirli bir commit'e sabitlendi (main, 1 Aralık 2026).
+      - uses: anthropics/claude-code-security-review@0c6a49f1fa56a1d472575da86a94dbc1edb78eda
+        with:
+          comment-pr: true
+          claude-api-key: ${{ secrets.ANTHROPIC_API_KEY }}

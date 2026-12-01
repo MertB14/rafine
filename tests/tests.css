@@ -1,0 +1,9 @@
+body { font: 14px/1.5 system-ui, sans-serif; margin: 24px; background: #F5F1E8; color: #2A2622; }
+h1 { font-size: 22px; margin: 0 0 8px; }
+h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: #5A534B; margin: 20px 0 6px; }
+#ozet { font-size: 18px; font-weight: 700; }
+#ozet.iyi { color: #2F6B45; }
+#ozet.kotu { color: #A3303F; }
+.ok, .fail { font-family: ui-monospace, Consolas, monospace; font-size: 13px; padding: 2px 0; overflow-wrap: anywhere; }
+.ok { color: #2F6B45; }
+.fail { color: #A3303F; font-weight: 700; }
