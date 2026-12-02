@@ -245,7 +245,7 @@ const aramaGir = debounce((v) => {
 }, 350);
 girdi.addEventListener("input", () => aramaGir(girdi.value));
 girdi.addEventListener("keydown", (e) => {
-  if (e.key === "Enter") { aramaGir.iptal(); const q = girdi.value.trim(); if (q) git(aramaHash({ q, tur: turFiltresi }), { degistir: rotaCoz(location.hash).tip === "ara" }); }
+  if (e.key === "Enter" && !e.isComposing) { aramaGir.iptal(); const q = girdi.value.trim(); if (q) git(aramaHash({ q, tur: turFiltresi }), { degistir: rotaCoz(location.hash).tip === "ara" }); }
   if (e.key === "Escape" && girdi.value) { girdi.value = ""; aramaGir(""); }
 });
 
