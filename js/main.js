@@ -275,7 +275,7 @@ function hedefPaneli() {
         el("button", { sinif: "dugme ikincil kucuk", type: "button", olay: { click: () => ayarlariAc(true) } }, "Hedefi değiştir")),
       el("p", { sinif: "hedef-sayi" }, `${ist.okunan} `, el("small", { metin: `/ ${ist.hedef} kitap` })),
       el("div", { sinif: "hedef-cubuk", role: "progressbar", "aria-valuemin": "0", "aria-valuemax": "100", "aria-valuenow": String(ist.yuzde), "aria-label": "Yıllık hedef ilerlemesi" }, el("span", { ozel: { width: `${ist.yuzde}%` } })),
-      el("p", { sinif: "meta", metin: ist.okunan >= ist.hedef ? "Hedefine ulaştın, tebrikler!" : `Hedefe ${ist.kalan} kitap kaldı · %${ist.yuzde}` }));
+      el("p", { sinif: "meta", metin: ist.okunan >= ist.hedef ? "Hedefine ulaştın" : `Hedefe ${ist.kalan} kitap kaldı · %${ist.yuzde}` }));
   } else {
     sol.append(el("span", { sinif: "gozlem", metin: `${ist.yil} okuma hedefi` }),
       el("p", { sinif: "meta", metin: "Bu yıl kaç kitap okumak istediğini belirle, ilerlemeni burada gör." }),

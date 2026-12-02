@@ -52,7 +52,7 @@ typography:
     body: { size: 15px, lineHeight: 1.55, mobile: 14.5px }
     reading: { size: 16px, lineHeight: 1.7, maxWidth: 68ch, mobile: 15px }
     meta: { size: 13px, mobile: 14px }
-    eyebrow: { size: 11.5px, weight: 600, letterSpacing: 0.08em, uppercase: true }
+    eyebrow: { size: 13px, weight: 500, case: sentence }
 rounded: { sm: 8px, md: 12px, lg: 16px, xl: 22px, pill: 999px }
 spacing: { base: 4px, scale: [4, 8, 12, 16, 20, 24, 32, 48, 64] }
 elevation:
