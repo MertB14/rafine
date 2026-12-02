@@ -507,7 +507,7 @@ function kesifGoster() {
         el("p", { sinif: "meta", metin: [k.yil, k.sayfa ? `${k.sayfa} sayfa` : null].filter(Boolean).join(" · ") }),
         ozet,
         el("div", { sinif: "kesif-eylem" },
-          el("button", { sinif: "dugme", type: "button", "data-odak": "ekle", olay: { click: () => kesifEkle(k, true) } }, ikon("arti"), "Okuyacağım'a ekle"),
+          el("button", { sinif: "dugme", type: "button", "data-odak": "ekle", "aria-label": `Okuyacağım listesine ekle: ${k.baslik}`, olay: { click: () => kesifEkle(k, true) } }, ikon("arti"), "Listeme ekle"),
           el("button", { sinif: "dugme ikincil", type: "button", "data-odak": "ilgisiz", olay: { click: () => kesifEkle(k, false) } }, "İlgilenmiyorum"),
           el("a", { sinif: "dugme ikincil", href: `#/kitap/${k.id}` }, "Ayrıntı")));
       sayfa.append(el("div", { sinif: "kesif" }, kapak(k, { boyut: "L" }), bilgi));
